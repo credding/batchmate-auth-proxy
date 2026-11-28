@@ -1,0 +1,14 @@
+FROM quay.io/oauth2-proxy/oauth2-proxy
+
+COPY ./templates/ /var/templates/
+
+ENV \
+    OAUTH2_PROXY_PROVIDER=oidc \
+    OAUTH2_PROXY_OIDC_ISSUER_URL=https://batchmate.id \
+    OAUTH2_PROXY_CODE_CHALLENGE_METHOD=S256 \
+    OAUTH2_PROXY_EMAIL_DOMAINS=* \
+    OAUTH2_PROXY_HTTP_ADDRESS=:8000 \
+    OAUTH2_PROXY_REVERSE_PROXY=true \
+    OAUTH2_PROXY_REQUEST_LOGGING=false \
+    OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/var/templates \
+    OAUTH2_PROXY_SKIP_AUTH_ROUTES="^/favicon\.ico$"

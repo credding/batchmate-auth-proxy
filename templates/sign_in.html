@@ -1,0 +1,101 @@
+{{define "sign_in.html"}}
+<!doctype html>
+<html lang="en" charset="utf-8">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Sign in</title>
+    <style>
+      :root {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+          Arial, sans-serif;
+        font-size: 16px;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #0a0f1c;
+      }
+      .sign-in-box {
+        box-sizing: border-box;
+        padding: 3rem 2.5rem;
+        width: 100%;
+        max-width: 28rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        background-color: #1e293b;
+        border-radius: 1rem;
+      }
+      .logo {
+        box-sizing: border-box;
+        width: 100%;
+        border-radius: 0.75rem;
+        image-rendering: pixelated;
+      }
+      .sign-in-form {
+        box-sizing: border-box;
+        padding: 0 1.5rem;
+        width: 100%;
+      }
+      .sign-in-button {
+        box-sizing: border-box;
+        padding: 0.75rem 1rem;
+        width: 100%;
+        font-weight: bold;
+        color: #0a0f1c;
+        background-color: #22d3ee;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: inherit;
+        border: none;
+      }
+      @media (width <= 32rem) {
+        body {
+          background-color: #1e293b;
+        }
+        .sign-in-box {
+          padding-block: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sign-in-box">
+      <img
+        class="logo"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAACACAYAAAAS2WW7AAAACXBIWXMAAAsSAAALEgHS3X78AAAE1UlEQVR4Xu3dPY/cVBQG4A2iQNCAaGhAkBayHVRI/A7oqVB+zSpVevgdSKlIt0AbEBUNokG0g7TsJcrNmjsz9vg9zjxPk0Tj9diRjt499/jj3m63211wlt56+/2zPO9KXqt0MHBuFCAEKUAIej343YTo/eqQgBCkACFIAUKQAoQgBQhBChCCFCAEmQOeEfO/eiQgBClACFKAEKQAIUgBQpAChCAFCEHmgGfA/K8uCQhBChCCFCAEKUAIUoAQpAAhSAFCkDngK8z8rz4JCEEKEIIUIAQpQAhSgBAUXwX9+PIyePrz/Xx9PX8nnC0JCEHxBGR5a87//v7y65sTePO7x4ucyHtP/v83it8/X+Y3pqWP+1gSEILKJWD1nmrrPWs1o8Tr9dsvlYgpEhCCyiUg29SSaZRIhybeyKGJ2LZ/9uhqtOtVSEAIKp+A6Z6rek+6FUsn35R9k7gKCQhB5ROQ/a05/9vXWsnX20oSSkAIKp+A71598cJ/zx8Pv3/h33M/5zjtSpL73zw8bgdh7bif3R7HUlfyHEoCQpAChCAFCEHle8C+5+vN/byyqRno1Gzyww/eufN0fv3tz8VOc6r3G10BU0U7zrZKmu4FJSAElU/Ac9SS76c3/rrz9NvnLQlH239ym4xLJuHIaP7XrsXsVx9HP3eo6vNACQhBm0vAfu436gkP3T5plGRNS8ap7e/98O90a/fZ/Zs/2/aJJJxy6NxtrcRcmwSEoM0lIM9N9Ygt+fokrKytri6VmFshASFocwk4mvv1Dt2+guunv9wcxuWnH806nJaEbX8XDx7M2t+S5q52jhJzKyQgBG0uAV9l/Vzv26c/zkrClnxf3SbfKeeA/bytv+JkrmMTs79C59j9nIoEhCAJWNDcJDxl8rX5XbuPbqv3AzZT88W1SEAIkoCFHZqEp0y+fR167eXU8zmXTtZqvV8jASGofAJ6LufFMAkrJF9vlDij3mupHnN0HGkSEILKJyDPTfWEa8z5eltfDR0l8FokIATd2+12u+D3x9/9MFeiR21PwG7PgDnlFS77OvY5oWutgjZVkq+RgBAkAWdKJmBFxybhqVVLPgkIBcQTcK657w9MJNhcibcg9ck2eg5olSSsmnwSEAowB9yQRPI1L839nlzffDSVhOk54aHJ1787/tCnth3LKigElesB5/Z0p5bsGZMJ2KvS4+1rKqlTyacHhAL0gByl7/Gaqfv4+itelrrfb98rafr7FNPJJwGhgHgCHtrz9T1Y//On/nz0feemXy1s9/H1+u0uBu+W71cxp3rOl/Z7a+p+wmr3B1oFhaB4AjJWafVzZCqRmlECHTu/61c5p3rUYTKvTAJCUHwOOOoBT93TjfY/ssZccEsJ2Bsl3n8926Orm7+OEnQ0fxxdo1qNBIQgPSCLGiVUn3jNKPn67fZd5dw3WVMkIASV7wGr0wPebfT+vn0Tb2St7zkVCQhBEnCmUybgllc/2Y8EhKB4AjJNAr76JCAEKUAIUoAQpAAhSAFCkGtBC7L6eT4kIAQpQAhSgBCkACFIAUKQAoQgBQhB5oCFmP+dHwkIQQoQghQgBClACFKAEKQAIUgBQpA5YAHmf+dLAkKQAoQgBQhBChCCFCAEKUAIUoAQZA4YZP6HBIQgBQhBChCC/gE2DtNTsifjcwAAAABJRU5ErkJggg=="
+        alt=""
+      />
+      <form class="sign-in-form" method="GET" action="{{.ProxyPrefix}}/start">
+        <input type="hidden" name="rd" value="{{.Redirect}}" />
+        <button type="submit" class="sign-in-button">Sign in with batchmate.id</button>
+      </form>
+    </div>
+    <script>
+      if (window.location.hash) {
+        (function () {
+          var inputs = document.getElementsByName("rd");
+          for (var i = 0; i < inputs.length; i++) {
+            // Add hash, but make sure it is only added once
+            var idx = inputs[i].value.indexOf("#");
+            if (idx >= 0) {
+              // Remove existing hash from URL
+              inputs[i].value = inputs[i].value.substr(0, idx);
+            }
+            inputs[i].value += window.location.hash;
+          }
+        })();
+      }
+    </script>
+  </body>
+</html>
+{{end}}
