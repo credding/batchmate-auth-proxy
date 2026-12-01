@@ -1,108 +1,219 @@
 {{define "sign_in.html"}}
 <!doctype html>
-<html lang="en" charset="utf-8">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sign in</title>
     <style>
       :root {
+        --canvas: #0a0f1c;
+        --card: #111827;
+        --border: #243042;
+        --foreground: #f1f5f9;
+        --brand: #22d3ee;
         font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
-          Arial, sans-serif;
+          "Inter Variable", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
         font-size: 16px;
-
-        --deep-teal: #0a0f1d;
-        --dark-deal: #1e293b;
-        --teal: #22d3ee;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
       }
       body {
         margin: 0;
-        height: 100dvh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: var(--deep-teal);
+        min-width: 320px;
       }
-      .sign-in-box {
-        box-sizing: border-box;
-        padding: 3rem 2.5rem;
+      main {
+        position: relative;
+        display: flex;
+        min-height: 100dvh;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--canvas);
+      }
+      .card {
+        position: relative;
+        display: flex;
         width: 100%;
         max-width: 28rem;
-        display: flex;
         flex-direction: column;
         gap: 3rem;
-        background-color: var(--dark-deal);
-        border-radius: 1.5rem;
+        padding: 3rem 2.5rem;
+        border: 1px solid var(--border);
+        border-radius: calc(0.375rem + 4px);
+        background-color: var(--card);
       }
       .logo {
-        box-sizing: border-box;
+        display: block;
         width: 100%;
-        border-radius: 1rem;
+        border-radius: calc(0.375rem + 2px);
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
         image-rendering: pixelated;
       }
-      .sign-in-form {
-        box-sizing: border-box;
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      form {
+        margin: 0;
         padding: 0 1.5rem;
-        width: 100%;
       }
       .sign-in-button {
-        box-sizing: border-box;
-        padding: 0.75rem 1rem;
+        display: flex;
         width: 100%;
-        font-weight: bold;
-        color: var(--deep-teal);
-        background-color: var(--teal);
-        border-radius: calc(infinity * 1rem);
-        cursor: pointer;
+        height: 2.5rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        padding: 0 0.625rem;
+        border: 1px solid transparent;
+        border-radius: 0.375rem;
+        background-color: var(--brand);
+        color: var(--canvas);
         font-family: inherit;
-        font-size: inherit;
-        border: none;
-        transition: transform 0.1s ease;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        font-weight: 600;
+        text-align: center;
+        cursor: pointer;
+        outline: none;
+        transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .sign-in-button:hover {
+        background-color: rgb(34 211 238 / 0.8);
+      }
+      .sign-in-button:focus-visible {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.5);
       }
       .sign-in-button:active {
-        transform: scale(0.95);
+        transform: translateY(1px);
       }
-      @media (width <= 32rem) {
-        body {
-          background-color: var(--dark-deal);
+      .sign-in-button[aria-disabled="true"] {
+        cursor: wait;
+        opacity: 0.6;
+      }
+      .sign-in-button[aria-disabled="true"]:hover {
+        background-color: var(--brand);
+      }
+      .sign-in-button[aria-disabled="true"]:active {
+        transform: none;
+      }
+      .label {
+        position: relative;
+      }
+      .spinner {
+        position: absolute;
+        top: 50%;
+        right: 100%;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-right: 0.5rem;
+        transform: translateY(-50%);
+      }
+      .spinner[hidden] {
+        display: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .spinner {
+          animation: spin 1s linear infinite;
         }
-        .sign-in-box {
-          padding-block: 0;
+      }
+      @keyframes spin {
+        from {
+          transform: translateY(-50%) rotate(0deg);
+        }
+        to {
+          transform: translateY(-50%) rotate(360deg);
+        }
+      }
+      @media (width < 32rem) {
+        main {
+          background-color: var(--card);
+        }
+        .card {
+          padding-inline: 1.5rem;
+          border: none;
         }
       }
     </style>
   </head>
   <body>
-    <div class="sign-in-box">
-      <img
-        class="logo"
-        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAACACAYAAAAS2WW7AAAACXBIWXMAAAsSAAALEgHS3X78AAAE1UlEQVR4Xu3dPY/cVBQG4A2iQNCAaGhAkBayHVRI/A7oqVB+zSpVevgdSKlIt0AbEBUNokG0g7TsJcrNmjsz9vg9zjxPk0Tj9diRjt499/jj3m63211wlt56+/2zPO9KXqt0MHBuFCAEKUAIej343YTo/eqQgBCkACFIAUKQAoQgBQhBChCCFCAEmQOeEfO/eiQgBClACFKAEKQAIUgBQpAChCAFCEHmgGfA/K8uCQhBChCCFCAEKUAIUoAQpAAhSAFCkDngK8z8rz4JCEEKEIIUIAQpQAhSgBAUXwX9+PIyePrz/Xx9PX8nnC0JCEHxBGR5a87//v7y65sTePO7x4ucyHtP/v83it8/X+Y3pqWP+1gSEILKJWD1nmrrPWs1o8Tr9dsvlYgpEhCCyiUg29SSaZRIhybeyKGJ2LZ/9uhqtOtVSEAIKp+A6Z6rek+6FUsn35R9k7gKCQhB5ROQ/a05/9vXWsnX20oSSkAIKp+A71598cJ/zx8Pv3/h33M/5zjtSpL73zw8bgdh7bif3R7HUlfyHEoCQpAChCAFCEHle8C+5+vN/byyqRno1Gzyww/eufN0fv3tz8VOc6r3G10BU0U7zrZKmu4FJSAElU/Ac9SS76c3/rrz9NvnLQlH239ym4xLJuHIaP7XrsXsVx9HP3eo6vNACQhBm0vAfu436gkP3T5plGRNS8ap7e/98O90a/fZ/Zs/2/aJJJxy6NxtrcRcmwSEoM0lIM9N9Ygt+fokrKytri6VmFshASFocwk4mvv1Dt2+guunv9wcxuWnH806nJaEbX8XDx7M2t+S5q52jhJzKyQgBG0uAV9l/Vzv26c/zkrClnxf3SbfKeeA/bytv+JkrmMTs79C59j9nIoEhCAJWNDcJDxl8rX5XbuPbqv3AzZT88W1SEAIkoCFHZqEp0y+fR167eXU8zmXTtZqvV8jASGofAJ6LufFMAkrJF9vlDij3mupHnN0HGkSEILKJyDPTfWEa8z5eltfDR0l8FokIATd2+12u+D3x9/9MFeiR21PwG7PgDnlFS77OvY5oWutgjZVkq+RgBAkAWdKJmBFxybhqVVLPgkIBcQTcK657w9MJNhcibcg9ck2eg5olSSsmnwSEAowB9yQRPI1L839nlzffDSVhOk54aHJ1787/tCnth3LKigElesB5/Z0p5bsGZMJ2KvS4+1rKqlTyacHhAL0gByl7/Gaqfv4+itelrrfb98rafr7FNPJJwGhgHgCHtrz9T1Y//On/nz0feemXy1s9/H1+u0uBu+W71cxp3rOl/Z7a+p+wmr3B1oFhaB4AjJWafVzZCqRmlECHTu/61c5p3rUYTKvTAJCUHwOOOoBT93TjfY/ssZccEsJ2Bsl3n8926Orm7+OEnQ0fxxdo1qNBIQgPSCLGiVUn3jNKPn67fZd5dw3WVMkIASV7wGr0wPebfT+vn0Tb2St7zkVCQhBEnCmUybgllc/2Y8EhKB4AjJNAr76JCAEKUAIUoAQpAAhSAFCkGtBC7L6eT4kIAQpQAhSgBCkACFIAUKQAoQgBQhB5oCFmP+dHwkIQQoQghQgBClACFKAEKQAIUgBQpA5YAHmf+dLAkKQAoQgBQhBChCCFCAEKUAIUoAQZA4YZP6HBIQgBQhBChCC/gE2DtNTsifjcwAAAABJRU5ErkJggg=="
-        alt=""
-      />
-      <form class="sign-in-form" method="GET" action="{{.ProxyPrefix}}/start">
-        <input type="hidden" name="rd" value="{{.Redirect}}" />
-        <button type="submit" class="sign-in-button">Sign in with Recurse</button>
-      </form>
-    </div>
-    <script>
+    <main>
+      <div class="card">
+        <img
+          class="logo"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAACACAYAAAAS2WW7AAAACXBIWXMAAAsSAAALEgHS3X78AAAE1UlEQVR4Xu3dPY/cVBQG4A2iQNCAaGhAkBayHVRI/A7oqVB+zSpVevgdSKlIt0AbEBUNokG0g7TsJcrNmjsz9vg9zjxPk0Tj9diRjt499/jj3m63211wlt56+/2zPO9KXqt0MHBuFCAEKUAIej343YTo/eqQgBCkACFIAUKQAoQgBQhBChCCFCAEmQOeEfO/eiQgBClACFKAEKQAIUgBQpAChCAFCEHmgGfA/K8uCQhBChCCFCAEKUAIUoAQpAAhSAFCkDngK8z8rz4JCEEKEIIUIAQpQAhSgBAUXwX9+PIyePrz/Xx9PX8nnC0JCEHxBGR5a87//v7y65sTePO7x4ucyHtP/v83it8/X+Y3pqWP+1gSEILKJWD1nmrrPWs1o8Tr9dsvlYgpEhCCyiUg29SSaZRIhybeyKGJ2LZ/9uhqtOtVSEAIKp+A6Z6rek+6FUsn35R9k7gKCQhB5ROQ/a05/9vXWsnX20oSSkAIKp+A71598cJ/zx8Pv3/h33M/5zjtSpL73zw8bgdh7bif3R7HUlfyHEoCQpAChCAFCEHle8C+5+vN/byyqRno1Gzyww/eufN0fv3tz8VOc6r3G10BU0U7zrZKmu4FJSAElU/Ac9SS76c3/rrz9NvnLQlH239ym4xLJuHIaP7XrsXsVx9HP3eo6vNACQhBm0vAfu436gkP3T5plGRNS8ap7e/98O90a/fZ/Zs/2/aJJJxy6NxtrcRcmwSEoM0lIM9N9Ygt+fokrKytri6VmFshASFocwk4mvv1Dt2+guunv9wcxuWnH806nJaEbX8XDx7M2t+S5q52jhJzKyQgBG0uAV9l/Vzv26c/zkrClnxf3SbfKeeA/bytv+JkrmMTs79C59j9nIoEhCAJWNDcJDxl8rX5XbuPbqv3AzZT88W1SEAIkoCFHZqEp0y+fR167eXU8zmXTtZqvV8jASGofAJ6LufFMAkrJF9vlDij3mupHnN0HGkSEILKJyDPTfWEa8z5eltfDR0l8FokIATd2+12u+D3x9/9MFeiR21PwG7PgDnlFS77OvY5oWutgjZVkq+RgBAkAWdKJmBFxybhqVVLPgkIBcQTcK657w9MJNhcibcg9ck2eg5olSSsmnwSEAowB9yQRPI1L839nlzffDSVhOk54aHJ1787/tCnth3LKigElesB5/Z0p5bsGZMJ2KvS4+1rKqlTyacHhAL0gByl7/Gaqfv4+itelrrfb98rafr7FNPJJwGhgHgCHtrz9T1Y//On/nz0feemXy1s9/H1+u0uBu+W71cxp3rOl/Z7a+p+wmr3B1oFhaB4AjJWafVzZCqRmlECHTu/61c5p3rUYTKvTAJCUHwOOOoBT93TjfY/ssZccEsJ2Bsl3n8926Orm7+OEnQ0fxxdo1qNBIQgPSCLGiVUn3jNKPn67fZd5dw3WVMkIASV7wGr0wPebfT+vn0Tb2St7zkVCQhBEnCmUybgllc/2Y8EhKB4AjJNAr76JCAEKUAIUoAQpAAhSAFCkGtBC7L6eT4kIAQpQAhSgBCkACFIAUKQAoQgBQhB5oCFmP+dHwkIQQoQghQgBClACFKAEKQAIUgBQpA5YAHmf+dLAkKQAoQgBQhBChCCFCAEKUAIUoAQZA4YZP6HBIQgBQhBChCC/gE2DtNTsifjcwAAAABJRU5ErkJggg=="
+          alt=""
+        />
+        <div class="content">
+          <form id="sign-in-form" method="GET" action="{{.ProxyPrefix}}/start">
+            <input type="hidden" name="rd" value="{{.Redirect}}" />
+            <button type="submit" class="sign-in-button" id="sign-in-button" aria-disabled="false">
+              <span class="label">
+                <svg
+                  class="spinner"
+                  id="spinner"
+                  hidden
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
+                Sign in with Recurse
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script type="module">
       if (window.location.hash) {
-        (function () {
-          var inputs = document.getElementsByName("rd");
-          for (var i = 0; i < inputs.length; i++) {
-            // Add hash, but make sure it is only added once
-            var idx = inputs[i].value.indexOf("#");
-            if (idx >= 0) {
-              // Remove existing hash from URL
-              inputs[i].value = inputs[i].value.substr(0, idx);
-            }
-            inputs[i].value += window.location.hash;
+        for (const input of document.getElementsByName("rd")) {
+          // Add hash, but make sure it is only added once
+          const idx = input.value.indexOf("#");
+          if (idx >= 0) {
+            // Remove existing hash from URL
+            input.value = input.value.slice(0, idx);
           }
-        })();
+          input.value += window.location.hash;
+        }
       }
+
+      const form = document.getElementById("sign-in-form");
+      const button = document.getElementById("sign-in-button");
+      const spinner = document.getElementById("spinner");
+      let submitting = false;
+
+      function setSubmitting(value) {
+        submitting = value;
+        button.setAttribute("aria-disabled", String(value));
+        button.setAttribute("aria-busy", String(value));
+        spinner.hidden = !value;
+      }
+
+      form.addEventListener("submit", (e) => {
+        if (submitting) e.preventDefault();
+        setSubmitting(true);
+      });
+
+      // Reset when the page is restored from the back/forward cache.
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) setSubmitting(false);
+      });
     </script>
   </body>
 </html>
