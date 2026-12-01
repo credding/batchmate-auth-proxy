@@ -202,7 +202,7 @@
         submitting = value;
         button.setAttribute("aria-disabled", String(value));
         button.setAttribute("aria-busy", String(value));
-        spinner.hidden = !value;
+        spinner.toggleAttribute("hidden", !value);
       }
 
       form.addEventListener("submit", (e) => {
